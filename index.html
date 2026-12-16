@@ -150,7 +150,7 @@ function grid(){
  $('#grid').innerHTML=names.filter(k=>blades[k].some(pass)).map(k=>{const t=thumb(k);return `<button class="pick" type="button" data-k="${esc(k)}">${t?`<img src="${esc(t)}" alt="" loading="lazy" width="34" height="34">`:''}${esc(k)}<i>${blades[k].filter(pass).length}</i></button>`}).join('')}
 
 function render(){
- try{localStorage.setItem('bxfind',JSON.stringify(st))}catch(e){}
+ try{localStorage.setItem('bxfind',JSON.stringify({l:st.l,c:st.c}))}catch(e){}
  for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',String(st[b.dataset.g]===b.dataset.v));
  grid();
  const q=norm(st.q);
@@ -167,8 +167,8 @@ q.addEventListener('input',()=>{st.q=q.value;render()});
 $('#clr').addEventListener('click',()=>{st.q='';q.value='';render();q.focus()});
 $('#f').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st[b.dataset.g]=b.dataset.v;render()});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;st.q=b.dataset.k;q.value=st.q;render();$('.hero').scrollIntoView({behavior:'smooth'})});
-if(!st.q)st.q='DranSword';
-q.value=st.q;
+st.q='';
+q.value='';
 render();
 }
 </script>
